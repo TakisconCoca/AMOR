@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>💖 Te amo 💖</title>
+<style>
+  :root{
+    --bg1: #ffe6f0;
+    --bg2: #fff0f6;
+    --accent: #ff1a75;
+    --text: #660033;
+  }
+  html,body{
+    height:100%;
+    margin:0;
+    font-family: "Century Gothic", Arial, sans-serif;
+    background: linear-gradient(135deg,var(--bg1),var(--bg2));
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+  }
+
+  .card{
+    width:100%;
+    max-width:840px;
+    background: rgba(255,255,255,0.9);
+    border-radius:28px;
+    box-shadow: 0 12px 30px rgba(255,26,117,0.25);
+    padding:38px;
+    text-align:center;
+    position:relative;
+    overflow:hidden;
+    border: 4px solid #ff99cc;
+  }
+
+  h1{
+    margin:0 0 14px 0;
+    font-size:34px;
+    color: var(--accent);
+    letter-spacing:1px;
+    text-shadow: 0 3px 4px rgba(255,0,102,0.25);
+  }
+
+  p{
+    margin:0;
+    color: var(--text);
+    font-size:20px;
+    line-height:1.7;
+    text-align:justify;
+    padding: 0 10px;
+  }
+
+  .hearts{
+    position:absolute;
+    inset:0;
+    pointer-events:none;
+    z-index:1;
+  }
+
+  footer{
+    margin-top:16px;
+    font-size:15px;
+    color: #b30059;
+    opacity:0.9;
+  }
+
+  /* corazones */
+  .heart{
+    position:absolute;
+    width:28px;
+    height:28px;
+    transform: translate(-50%,-50%) scale(0.9);
+    background: linear-gradient(180deg,#ff80bf 0%, #ff1a75 70%);
+    clip-path: path("M12 21s-8-5.6-8-11a6 6 0 0111-4.2A6 6 0 0120 10c0 5.4-8 11-8 11z");
+    opacity:0;
+    animation: floatUp 4500ms linear forwards;
+    filter: drop-shadow(0 8px 14px rgba(255,26,117,0.35));
+  }
+
+  @keyframes floatUp{
+    0%{ transform: translate(-50%,0) scale(0.6) rotate(0deg); opacity:0; }
+    10%{ opacity:1; transform: translate(-50%,-10px) scale(1) rotate(-8deg); }
+    50%{ transform: translate(-50%,-200px) scale(1.2) rotate(6deg); }
+    100%{ transform: translate(-50%,-400px) scale(0.8) rotate(-10deg); opacity:0; }
+  }
+
+  /* destellos */
+  .spark{
+    position:absolute;
+    width:8px;
+    height:8px;
+    background: radial-gradient(circle, #fff 0%, #ffd6eb 70%);
+    border-radius:50%;
+    opacity:0;
+    animation: sparkle 1500ms ease-out forwards;
+  }
+
+  @keyframes sparkle{
+    0%{ transform: scale(0.1); opacity:0;}
+    30%{ transform: scale(1.3); opacity:1;}
+    100%{ transform: scale(0.6); opacity:0;}
+  }
+
+  /* Responsive */
+  @media (max-width:520px){
+    h1{ font-size:26px; }
+    p{ font-size:16px; }
+    .card{ padding:22px; border-radius:18px; }
+  }
+</style>
+</head>
+<body>
+  <!-- Música romántica de fondo (piano suave) -->
+  <audio autoplay loop>
+    <source src="https://www.bensound.com/bensound-music/bensound-tenderness.mp3" type="audio/mpeg">
+    Tu navegador no soporta audio en HTML5.
+  </audio>
+
+  <div class="card">
+    <h1>💖 TE AMO MI HERMOSA MUÑEQUITA 💖</h1>
+    <p>
+      ESTOY MUY FELIZ POR HABERTE CRUZADO EN MI VIDA.  
+      DESDE EL MOMENTO QUE TE CONOCÍ TUVE MIEDO A VOLVER A REPETIR MI FRACASO EMOCIONAL.  
+      EL TIEMPO HIZO LO SUYO Y HEME AQUÍ, TAN ENAMORADO COMO LA PRIMERA SEMANA QUE CONVERSAMOS.  
+      FUI TU MOCO VERDE POR UN TIEMPO HASTA CONVERTIRME EN TU AMOR BONITO.  
+      💞 TE AMO Y NO ME CANSARÉ DE DECIRTE LO BIEN QUE ME HACES,  
+      LO BIEN QUE SE SIENTE ESTAR CONTIGO. 💞
+    </p>
+    <footer>💘 Siempre tuyo, con todo mi amor 💘</footer>
+    <div class="hearts" id="heartsContainer"></div>
+  </div>
+
+<script>
+  function spawnHeart(x, y, size = 28, delay = 0){
+    const container = document.getElementById('heartsContainer');
+    const el = document.createElement('div');
+    el.className = 'heart';
+    el.style.left = x + 'px';
+    el.style.top = y + 'px';
+    el.style.width = size + 'px';
+    el.style.height = size + 'px';
+    el.style.animationDelay = delay + 'ms';
+    container.appendChild(el);
+    setTimeout(()=> el.remove(), 4800);
+  }
+
+  function spawnSpark(x,y){
+    const s = document.createElement('div');
+    s.className = 'spark';
+    s.style.left = x + 'px';
+    s.style.top = y + 'px';
+    document.getElementById('heartsContainer').appendChild(s);
+    setTimeout(()=> s.remove(), 1500);
+  }
+
+  function sprinkleHearts(times = 25){
+    const container = document.querySelector('.card');
+    const rect = container.getBoundingClientRect();
+    for(let i=0;i<times;i++){
+      const x = Math.random()*(rect.width-40) + 20;
+      const y = rect.height - (Math.random()*60 + 20);
+      const size = Math.floor(Math.random()*20)+20;
+      const delay = Math.floor(Math.random()*900);
+      spawnHeart(x, y, size, delay);
+      if(Math.random()>0.5) spawnSpark(x + (Math.random()-0.5)*40, y - (Math.random()*40));
+    }
+  }
+
+  window.addEventListener('load', ()=>{
+    sprinkleHearts(30);
+    setTimeout(()=> sprinkleHearts(25), 1200);
+    setTimeout(()=> sprinkleHearts(20), 2400);
+  });
+
+  // corazones al hacer click
+  document.querySelector('.card').addEventListener('click', function(e){
+    const rect = this.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    for(let i=0;i<8;i++){
+      setTimeout(()=> spawnHeart(x + (Math.random()-0.5)*50, y + (Math.random()-0.5)*50, 18 + Math.random()*20, i*70), i*40);
+    }
+  });
+</script>
+</body>
+</html>
